@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-const API = "http://localhost:3001";
+const API = "https://url-shortner-fl9l.onrender.com";
 
 export default function App() {
   const [url, setUrl] = useState("");

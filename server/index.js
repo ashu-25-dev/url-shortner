@@ -6,8 +6,12 @@ const cors = require("cors");
 const app = express();
 const db = new Database("urls.db");
 
+const BASE_URL = "https://url-shortner-fl9l.onrender.com"; // ✅ your Render URL
+
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: "*" // ✅ allows Netlify frontend
+}));
 app.use(express.json());
 
 // Create table if it doesn't exist
@@ -36,9 +40,15 @@ app.post("/shorten", (req, res) => {
 
   res.json({
     short_code,
-    short_url: `http://localhost:3001/${short_code}`,
+    short_url: `${BASE_URL}/${short_code}`, // ✅ fixed!
     original_url: url,
   });
+});
+
+// GET /api/urls — get all URLs (must be BEFORE /:code)
+app.get("/api/urls", (req, res) => {
+  const rows = db.prepare("SELECT * FROM urls ORDER BY created_at DESC").all();
+  res.json(rows);
 });
 
 // GET /:code — redirect to original URL + track click
@@ -54,13 +64,8 @@ app.get("/:code", (req, res) => {
   res.redirect(row.original_url);
 });
 
-// GET /api/urls — get all URLs with click counts
-app.get("/api/urls", (req, res) => {
-  const rows = db.prepare("SELECT * FROM urls ORDER BY created_at DESC").all();
-  res.json(rows);
-});
-
 // Start server
-app.listen(3001, () => {
-  console.log("Server running on http://localhost:3001");
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
