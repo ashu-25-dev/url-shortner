@@ -154,5 +154,5 @@ The backend is hosted on Render's **free tier** — it may take **30-60 seconds*
 
 ## 👩‍💻 Author
 
-**Ashmitha Jain**  
+**Ashmitha Nayana Jain**  
 GitHub: [@ashu-25-dev](https://github.com/ashu-25-dev)
